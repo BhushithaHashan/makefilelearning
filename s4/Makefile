@@ -1,9 +1,9 @@
 CC=gcc
 SRC=$(wildcard src/*.c)
-OBJ=$(wildcard obj/*.o)
+OBJ=$(patsubst src/%.c, obj/%.o, $(SRC))
 hello:$(OBJ)
 	$(CC) $^ -o $@
-$(OBJ):$(SRC) | obj
+$(obj/%.o):$(src/%.c) | obj
 	$(CC) -c $< -o $@
 obj:
 	mkdir -p obj
